@@ -60,9 +60,10 @@ body:has(.variant-switch) .site-footer { padding-bottom: 74px; }
 /* =========================================================
    Variante B – Klarheit
    ========================================================= */
-html[data-variant="b"] .brand-ascanus { --accent-deep: #9a5200; }
+html[data-variant="b"] .theme-a { --accent-deep: #9a5200; }
 html[data-variant="b"] .site-header,
 html[data-variant="b"] .site-header.is-scrolled {
+  background: var(--paper);
   background: color-mix(in srgb, var(--paper) 95%, transparent);
   border-bottom: 1px solid var(--line);
 }
@@ -78,6 +79,7 @@ html[data-variant="b"] .btn-outline:hover { background: var(--accent-deep); colo
 html[data-variant="b"] .menu-btn span { background: var(--ink); }
 
 html[data-variant="b"] .hero {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--paper) 100%);
   background:
     radial-gradient(58% 68% at 84% 16%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
     linear-gradient(180deg, var(--bg) 0%, var(--paper) 100%);
@@ -113,7 +115,7 @@ html[data-variant="b"] .card {
   box-shadow: 0 20px 44px -36px rgba(0, 0, 0, 0.3);
   transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
-html[data-variant="b"] .card:hover {
+html[data-variant="b"] a.card:hover {
   background: var(--surface);
   box-shadow: 0 28px 52px -32px rgba(0, 0, 0, 0.34);
   transform: translateY(-3px);
@@ -122,6 +124,7 @@ html[data-variant="b"] .card:hover {
 html[data-variant="b"] .about { background: var(--bg-alt); color: var(--ink); }
 html[data-variant="b"] .about .section-label { color: var(--muted); }
 html[data-variant="b"] .about h2 em { color: var(--accent-deep); }
+html[data-variant="b"] .about-copy__title { color: var(--accent-deep); }
 html[data-variant="b"] .about-copy p { color: var(--ink); }
 html[data-variant="b"] .about-copy p strong { color: var(--ink); }
 html[data-variant="b"] .rows { border-top-color: var(--line); }
@@ -138,7 +141,7 @@ html[data-variant="b"] .contact h2 em { color: var(--accent-deep); }
 html[data-variant="b"] .mobile-menu { background: var(--paper); color: var(--ink); }
 html[data-variant="b"] .mobile-menu nav { border-top-color: var(--line); }
 html[data-variant="b"] .mobile-menu nav a { color: var(--ink); border-bottom-color: var(--line); }
-html[data-variant="b"] .mobile-menu nav a span { color: var(--muted); }
+html[data-variant="b"] .mobile-menu nav a > span:last-child { color: var(--muted); }
 html[data-variant="b"] .mobile-menu__foot { color: var(--muted); }
 
 /* =========================================================
@@ -167,7 +170,7 @@ html[data-variant="c"] .card {
   color: var(--cream);
   background: transparent;
 }
-html[data-variant="c"] .card:hover { background: rgba(255, 255, 255, 0.035); }
+html[data-variant="c"] a.card:hover { background: rgba(255, 255, 255, 0.035); }
 html[data-variant="c"] .card__num {
   color: var(--accent-light);
   font-family: var(--serif);
@@ -211,3 +214,64 @@ html[data-variant="c"] .mail { color: var(--cream); border-bottom-color: var(--c
 html[data-variant="c"] .mail:hover { color: var(--accent-light); border-bottom-color: var(--accent-light); }
 
 html[data-variant="c"] .site-footer { background: var(--band); }
+
+/* =========================================================
+   Variante B – Feinschliff (helle Flächen, heller Footer)
+   ========================================================= */
+html[data-variant="b"] .site-footer {
+  background: var(--paper);
+  color: var(--ink);
+  --focus-ring: var(--accent-deep);
+  border-top: 1px solid var(--line);
+}
+html[data-variant="b"] .site-footer .wordmark { color: var(--ink); }
+html[data-variant="b"] .site-footer .wordmark__text span { color: var(--accent-deep); }
+html[data-variant="b"] .site-footer .wordmark__sub,
+html[data-variant="b"] .footer-links a,
+html[data-variant="b"] .footer-bottom { color: var(--muted); }
+html[data-variant="b"] .footer-links a:hover { color: var(--ink); }
+html[data-variant="b"] .footer-bottom a { color: var(--accent-deep); }
+html[data-variant="b"] .footer-note::before { background: var(--accent-deep); }
+
+html[data-variant="b"] body { --focus-ring: var(--accent-deep); }
+html[data-variant="b"] .mobile-menu { --focus-ring: var(--accent-deep); }
+
+/* =========================================================
+   Variante C – Fokusring auf dunklen Papierflächen
+   ========================================================= */
+html[data-variant="c"] .paper { --focus-ring: var(--accent-light); }
+html[data-variant="c"] .contact { --focus-ring: var(--accent-light); }
+
+/* =========================================================
+   Color-Scheme (native Scrollbars/Formular)
+   ========================================================= */
+html[data-variant="a"], html[data-variant="c"] { color-scheme: dark; }
+html[data-variant="b"] { color-scheme: light; }
+
+/* =========================================================
+   Variantenschalter: einklappen beim Scrollen, Safe-Area
+   ========================================================= */
+.variant-switch {
+  transition: opacity 0.22s var(--ease), translate 0.22s var(--ease), visibility 0.22s;
+}
+.variant-switch.is-tucked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  translate: 0 12px;
+}
+
+@media (max-width: 560px) {
+  .variant-switch {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    padding: 4px 5px 4px 6px;
+    background: rgba(20, 20, 22, 0.8);
+  }
+  .variant-switch button { width: 28px; height: 28px; }
+}
+
+@media (pointer: coarse) {
+  .variant-switch { padding: 3px 4px; gap: 2px; }
+  .variant-switch button { width: 44px; height: 44px; }
+}
