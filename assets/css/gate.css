@@ -1,0 +1,163 @@
+/* Passwort-Gate für den vertraulichen Entwurf */
+
+:root { color-scheme: dark; }
+
+body.gate-locked { overflow: hidden; }
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: clamp(22px, 4vw, 40px);
+  background: var(--dark, #141416);
+  color: var(--cream, #f4f0e6);
+  overflow-y: auto;
+}
+.gate::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 55% at 72% 18%, color-mix(in srgb, var(--accent, #d8a63a) 14%, transparent), transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 40%);
+}
+
+.gate__inner {
+  position: relative;
+  width: min(580px, 100%);
+}
+
+.gate__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-light, #f0c76a);
+  font-family: var(--sans, "General Sans", sans-serif);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.gate__eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent, #d8a63a);
+}
+
+.gate__title {
+  margin: 26px 0 24px;
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(2.7rem, 6vw, 4.4rem);
+  font-weight: 400;
+  line-height: 0.93;
+  letter-spacing: -0.05em;
+}
+.gate__title em {
+  font-style: italic;
+  color: var(--accent-light, #f0c76a);
+}
+
+.gate__lead {
+  max-width: 42ch;
+  margin: 0 0 34px;
+  color: var(--muted-dark, #b3b1aa);
+  font-family: var(--sans, "General Sans", sans-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.gate__form label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--nav, #9b9a94);
+  font-family: var(--sans, "General Sans", sans-serif);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.gate__row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.gate__row input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--cream, #f4f0e6);
+  font-family: var(--sans, "General Sans", sans-serif);
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+.gate__row input::placeholder { color: rgba(255, 255, 255, 0.35); }
+.gate__row input:focus {
+  outline: none;
+  border-color: var(--accent, #d8a63a);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #d8a63a) 22%, transparent);
+}
+
+.gate__row button {
+  height: 54px;
+  padding: 0 24px;
+  border: 1px solid var(--accent, #d8a63a);
+  border-radius: 2px;
+  background: var(--accent, #d8a63a);
+  color: #151511;
+  font-family: var(--sans, "General Sans", sans-serif);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+.gate__row button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.gate__row button:active { transform: none; }
+
+.gate__error {
+  margin: 14px 0 0;
+  color: #ff9d8c;
+  font-family: var(--sans, "General Sans", sans-serif);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.gate__note {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--nav, #9b9a94);
+  font-family: var(--sans, "General Sans", sans-serif);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.gate.is-shaking .gate__inner { animation: gate-shake 0.4s ease; }
+@keyframes gate-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+@media (max-width: 560px) {
+  .gate__row { flex-direction: column; }
+  .gate__row button { width: 100%; }
+  .gate__note { margin-top: 30px; }
+}
