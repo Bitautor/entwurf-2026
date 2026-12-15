@@ -112,6 +112,29 @@
   });
 
 
+  /* ---------- Variant switch ---------- */
+  const variantButtons = document.querySelectorAll("[data-variant-btn]");
+
+  function applyVariant(value, persist = true) {
+    const allowed = ["a", "b", "c"];
+    const variant = allowed.includes(value) ? value : "a";
+    root.dataset.variant = variant;
+    variantButtons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.variantBtn === variant));
+    });
+    if (persist) {
+      try { localStorage.setItem("entwurf-variante", variant); } catch (e) {}
+    }
+  }
+
+  variantButtons.forEach((btn) => {
+    btn.addEventListener("click", () => applyVariant(btn.dataset.variantBtn));
+  });
+
+  if (variantButtons.length) {
+    applyVariant(root.dataset.variant || "a", false);
+  }
+
   /* ---------- Open target accordion from hash ---------- */
   function openHashDetail() {
     try {

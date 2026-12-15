@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de" data-page="varianten">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drei Varianten – Website-Konzept</title>
+<meta name="description" content="Drei gestalterische Varianten für ASCANUS Health und K10 Ventures." data-de="Drei gestalterische Varianten für ASCANUS Health und K10 Ventures." data-en="Three design directions for ASCANUS Health and K10 Ventures.">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="assets/css/template.css">
+
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="stylesheet" href="assets/css/gate.css">
+</head>
+<body class="overview">
+
+  <div class="gate" id="gate">
+    <div class="gate__inner">
+      <span class="gate__eyebrow">Vertraulicher Entwurf · Website-Konzept</span>
+      <h1 class="gate__title">Geschützter<br><em>Entwurf.</em></h1>
+      <p class="gate__lead">Bitte geben Sie das Passwort ein, das Sie von uns erhalten haben. Der Entwurf ist während der Abstimmung ausschließlich für Sie und Ihr Team zugänglich.</p>
+
+      <form class="gate__form" id="gate-form" novalidate>
+        <label for="gate-password">Passwort</label>
+        <div class="gate__row">
+          <input id="gate-password" name="password" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" placeholder="Passwort eingeben" required>
+          <button type="submit">Entwurf öffnen <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="gate__error" id="gate-error" role="alert" hidden>Das Passwort ist nicht korrekt. Bitte versuchen Sie es erneut.</p>
+      </form>
+
+      <p class="gate__note">Nur zur internen Ansicht · Stand 15. Dezember 2026<br>Bitte nicht weitergeben.</p>
+    </div>
+  </div>
+
+  <div id="site-content" hidden></div>
+
+  <noscript>
+    <div style="position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:#141416;color:#f4f0e6;font-family:sans-serif;text-align:center">
+      <p>Für die geschützte Ansicht wird JavaScript benötigt.</p>
+    </div>
+  </noscript>
+
+  <script src="assets/js/gate.js"></script>
+</body>
+</html>

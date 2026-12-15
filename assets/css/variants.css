@@ -1,0 +1,213 @@
+/* =========================================================
+   Drei Design-Varianten
+   A = Referenz  (Standard, template.css)
+   B = Klarheit  (hell, Karten, feine Linien)
+   C = Signatur  (durchgehend dunkel, editorial)
+   ========================================================= */
+
+/* ---------- Variant switcher ---------- */
+.variant-switch {
+  position: fixed;
+  right: clamp(12px, 2vw, 24px);
+  bottom: clamp(12px, 2vw, 24px);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(20, 20, 22, 0.86);
+  color: #b3b1aa;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+}
+.variant-switch__label {
+  margin-right: 4px;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.variant-switch button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-family: var(--sans, sans-serif);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.variant-switch button:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.variant-switch button[aria-pressed="true"] { background: #f5f1e8; color: #141416; }
+.variant-switch button:focus-visible { outline: 2px solid #f5f1e8; outline-offset: 2px; }
+
+/* Platz, damit der Schalter nichts verdeckt */
+body:has(.variant-switch) .site-footer { padding-bottom: 74px; }
+
+@media (max-width: 560px) {
+  .variant-switch { right: 12px; bottom: 12px; padding-left: 6px; }
+  .variant-switch__label { display: none; }
+}
+
+/* =========================================================
+   Variante B – Klarheit
+   ========================================================= */
+html[data-variant="b"] .brand-ascanus { --accent-deep: #9a5200; }
+html[data-variant="b"] .site-header,
+html[data-variant="b"] .site-header.is-scrolled {
+  background: color-mix(in srgb, var(--paper) 95%, transparent);
+  border-bottom: 1px solid var(--line);
+}
+html[data-variant="b"] .site-header .wordmark { color: var(--ink); }
+html[data-variant="b"] .site-header .wordmark__text span { color: var(--accent-deep); }
+html[data-variant="b"] .site-header .wordmark__sub { color: var(--muted); }
+html[data-variant="b"] .nav a { color: var(--muted); }
+html[data-variant="b"] .nav a:hover { color: var(--ink); }
+html[data-variant="b"] .lang { color: var(--muted); }
+html[data-variant="b"] .lang button[aria-pressed="true"] { color: var(--ink); }
+html[data-variant="b"] .btn-outline { border-color: var(--accent-deep); color: var(--accent-deep); }
+html[data-variant="b"] .btn-outline:hover { background: var(--accent-deep); color: #fff; }
+html[data-variant="b"] .menu-btn span { background: var(--ink); }
+
+html[data-variant="b"] .hero {
+  background:
+    radial-gradient(58% 68% at 84% 16%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--bg) 0%, var(--paper) 100%);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+html[data-variant="b"] .hero-label { color: var(--accent-deep); }
+html[data-variant="b"] .hero h1 em { color: var(--accent-deep); }
+html[data-variant="b"] .hero-lead { color: var(--muted); }
+html[data-variant="b"] .text-link { color: var(--ink); border-bottom-color: var(--accent-deep); }
+html[data-variant="b"] .text-link:hover { color: var(--accent-deep); }
+html[data-variant="b"] .hero-words span + span { color: var(--accent-deep); }
+html[data-variant="b"] .hero-plus { color: var(--muted); }
+html[data-variant="b"] .hero-list { border-top-color: var(--line); }
+html[data-variant="b"] .hero-list li { color: var(--muted); border-bottom-color: var(--line); }
+html[data-variant="b"] .hero-list li span:first-child { color: var(--accent-deep); }
+
+html[data-variant="b"] .signal {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+html[data-variant="b"] .paper { background: var(--paper); color: var(--ink); }
+
+html[data-variant="b"] .cards { gap: 20px; border: 0; }
+html[data-variant="b"] .card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  border-radius: 3px;
+  box-shadow: 0 20px 44px -36px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+html[data-variant="b"] .card:hover {
+  background: var(--surface);
+  box-shadow: 0 28px 52px -32px rgba(0, 0, 0, 0.34);
+  transform: translateY(-3px);
+}
+
+html[data-variant="b"] .about { background: var(--bg-alt); color: var(--ink); }
+html[data-variant="b"] .about .section-label { color: var(--muted); }
+html[data-variant="b"] .about h2 em { color: var(--accent-deep); }
+html[data-variant="b"] .about-copy p { color: var(--ink); }
+html[data-variant="b"] .about-copy p strong { color: var(--ink); }
+html[data-variant="b"] .rows { border-top-color: var(--line); }
+html[data-variant="b"] .row { color: var(--ink); border-bottom-color: var(--line); }
+html[data-variant="b"] .row span:last-child,
+html[data-variant="b"] .row:hover span:first-child { color: var(--accent-deep); }
+html[data-variant="b"] .row__meta { color: var(--muted); }
+html[data-variant="b"] .strip { border-color: var(--line); }
+html[data-variant="b"] .strip-cell { border-color: var(--line); color: var(--muted); }
+html[data-variant="b"] .strip-cell strong { color: var(--ink); }
+
+html[data-variant="b"] .contact h2 em { color: var(--accent-deep); }
+
+html[data-variant="b"] .mobile-menu { background: var(--paper); color: var(--ink); }
+html[data-variant="b"] .mobile-menu nav { border-top-color: var(--line); }
+html[data-variant="b"] .mobile-menu nav a { color: var(--ink); border-bottom-color: var(--line); }
+html[data-variant="b"] .mobile-menu nav a span { color: var(--muted); }
+html[data-variant="b"] .mobile-menu__foot { color: var(--muted); }
+
+/* =========================================================
+   Variante C – Signatur
+   ========================================================= */
+html[data-variant="c"] body { background: var(--dark); }
+html[data-variant="c"] .hero {
+  background: linear-gradient(180deg, var(--dark) 0%, var(--band) 100%);
+}
+html[data-variant="c"] .signal { background: var(--band); border-color: var(--border); }
+
+html[data-variant="c"] .paper {
+  background: var(--dark);
+  color: var(--cream);
+  border-top: 1px solid var(--border);
+}
+html[data-variant="c"] .paper + .paper { border-top-color: var(--border); }
+html[data-variant="c"] .section-label { color: var(--muted-dark); }
+html[data-variant="c"] .section-head h2 em { color: var(--accent-light); }
+html[data-variant="c"] .section-head p { color: var(--muted-dark); }
+
+html[data-variant="c"] .cards { border-color: var(--border); border-top-color: var(--accent); }
+html[data-variant="c"] .card {
+  border-color: var(--border);
+  border-radius: 0;
+  color: var(--cream);
+  background: transparent;
+}
+html[data-variant="c"] .card:hover { background: rgba(255, 255, 255, 0.035); }
+html[data-variant="c"] .card__num {
+  color: var(--accent-light);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  letter-spacing: 0;
+}
+html[data-variant="c"] .card h3 { color: var(--cream); }
+html[data-variant="c"] .card p:not(.card__quote),
+html[data-variant="c"] .card__tags { color: var(--muted-dark); }
+html[data-variant="c"] .card__quote { color: var(--cream); }
+html[data-variant="c"] .card__more { color: var(--accent-light); }
+
+html[data-variant="c"] .detail__head { border-bottom-color: var(--border); }
+html[data-variant="c"] .detail__head p,
+html[data-variant="c"] .detail__tag { color: var(--muted-dark); }
+html[data-variant="c"] .detail details { border-bottom-color: var(--border); }
+html[data-variant="c"] .detail summary strong { color: var(--cream); }
+html[data-variant="c"] .detail summary:hover strong,
+html[data-variant="c"] .detail details[open] summary strong { color: var(--accent-light); }
+html[data-variant="c"] .detail__body { color: var(--muted-dark); }
+html[data-variant="c"] .detail__icon::before,
+html[data-variant="c"] .detail__icon::after { background: var(--muted-dark); }
+
+html[data-variant="c"] .about {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+}
+html[data-variant="c"] .about-copy p,
+html[data-variant="c"] .about-copy p strong { color: var(--cream); }
+
+html[data-variant="c"] .contact {
+  background: var(--dark);
+  color: var(--cream);
+  border-top: 1px solid var(--border);
+}
+html[data-variant="c"] .contact .section-label { color: var(--muted-dark); }
+html[data-variant="c"] .contact h2 { color: var(--cream); }
+html[data-variant="c"] .contact h2 em { color: var(--accent-light); }
+html[data-variant="c"] .contact-side p { color: var(--muted-dark); }
+html[data-variant="c"] .mail { color: var(--cream); border-bottom-color: var(--cream); }
+html[data-variant="c"] .mail:hover { color: var(--accent-light); border-bottom-color: var(--accent-light); }
+
+html[data-variant="c"] .site-footer { background: var(--band); }
