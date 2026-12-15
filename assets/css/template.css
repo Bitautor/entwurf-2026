@@ -1081,3 +1081,49 @@ body.no-scroll { overflow: hidden; }
   .overview .header-inner { gap: 12px; }
   .overview .btn-dark { font-size: 9px; letter-spacing: 0.08em; }
 }
+/* ---------- Mobile polish (final pass) ---------- */
+@media (max-width: 560px) {
+  .signal-inner { gap: 8px; padding-block: 18px; font-size: 10px; letter-spacing: 0.16em; }
+  .hero-list li { padding: 13px 0; font-size: 10px; letter-spacing: 0.13em; }
+
+  .card p:not(.card__quote),
+  .card__tags { font-size: 0.92rem; line-height: 1.62; }
+  .card__quote { font-size: 1.12rem; line-height: 1.35; }
+
+  .detail__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-bottom: 14px;
+  }
+  .detail__head p { font-size: 0.82rem; }
+  .detail__body li { font-size: 0.95rem; }
+
+  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip-cell {
+    min-height: 72px;
+    padding: 13px 14px;
+    border-top: 0;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .strip-cell + .strip-cell { border-top: 0; }
+  .strip-cell:nth-child(2n) { border-right: 0; }
+  .strip-cell:nth-last-child(-n + 2) { border-bottom: 0; }
+  html[data-variant="b"] .strip-cell { border-color: var(--line); }
+
+  .footer-links a { font-size: 11px; letter-spacing: 0.12em; }
+  .footer-bottom { font-size: 11px; }
+
+  .variant-switch {
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    padding: 4px 5px 4px 6px;
+    background: rgba(20, 20, 22, 0.8);
+  }
+  .variant-switch button { width: 28px; height: 28px; }
+
+  .mobile-menu { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+  .lang button { min-width: 34px; min-height: 30px; }
+  .mobile-menu__foot .lang button { min-width: 38px; min-height: 34px; }
+}
