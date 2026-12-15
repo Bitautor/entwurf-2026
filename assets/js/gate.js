@@ -195,7 +195,7 @@
     }
 
     const script = document.createElement("script");
-    script.src = "assets/js/template.js?v=5";
+    script.src = "assets/js/template.js?v=6";
     script.onerror = () => {
       root.classList.remove("js");
       document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
