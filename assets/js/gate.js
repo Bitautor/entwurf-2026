@@ -63,7 +63,7 @@
     document.body.classList.remove("gate-locked");
 
     const script = document.createElement("script");
-    script.src = "assets/js/template.js";
+    script.src = "assets/js/template.js?v=4";
     document.body.appendChild(script);
   }
 
