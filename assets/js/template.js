@@ -2,6 +2,7 @@
   "use strict";
 
   const root = document.documentElement;
+  root.classList.add("has-js");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if ("IntersectionObserver" in window && !reduceMotion) root.classList.add("js");
 
@@ -15,6 +16,12 @@
   const langStatus = document.querySelector("[data-lang-status]");
   const variantStatus = document.querySelector("[data-variant-status]");
   const header = document.querySelector(".site-header");
+  const compactQuery = window.matchMedia("(max-width: 900px)");
+  const variantNames = {
+    a: ["Referenz", "Reference"],
+    b: ["Klarheit", "Clarity"],
+    c: ["Signatur", "Signature"],
+  };
 
   const isEn = () => root.lang === "en";
 
@@ -29,6 +36,12 @@
       const value = en ? el.dataset.altEn : el.dataset.altDe;
       if (value) el.setAttribute("alt", value);
     });
+    const lock = document.querySelector(".session-lock");
+    if (lock) {
+      const label = en ? lock.dataset.ariaEn || "Lock session" : lock.dataset.ariaDe || "Sitzung sperren";
+      lock.setAttribute("aria-label", label);
+      lock.setAttribute("title", label);
+    }
   }
 
   function menuLabel() {
@@ -38,19 +51,35 @@
     else menuBtn.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
   }
 
+  function scrollAnchor() {
+    if (document.readyState === "loading") return null;
+    const candidates = document.querySelectorAll("main section[id], main details[id], main .card, main .proposal, main .variant-card");
+    for (const el of candidates) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom > 130 && r.top < window.innerHeight) return el;
+    }
+    return null;
+  }
+
   function setLang(lang, persist = true) {
-    root.lang = lang;
+    const anchor = scrollAnchor();
+    const before = anchor ? anchor.getBoundingClientRect().top : 0;
+    root.lang = lang === "en" ? "en" : "de";
     langButtons.forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.langBtn === lang));
+      btn.setAttribute("aria-pressed", String(btn.dataset.langBtn === root.lang));
     });
-    if (titleEl && titleEl.dataset[lang]) document.title = titleEl.dataset[lang];
-    if (metaDesc && metaDesc.dataset[lang]) metaDesc.setAttribute("content", metaDesc.dataset[lang]);
+    if (titleEl && titleEl.dataset[root.lang]) document.title = titleEl.dataset[root.lang];
+    if (metaDesc && metaDesc.dataset[root.lang]) metaDesc.setAttribute("content", metaDesc.dataset[root.lang]);
     translateAria();
     menuLabel();
     if (variantButtons.length) applyVariant(root.dataset.variant || "a", false);
-    if (langStatus) langStatus.textContent = lang === "en" ? "Language: English" : "Sprache: Deutsch";
+    if (langStatus) langStatus.textContent = root.lang === "en" ? "Language: English" : "Sprache: Deutsch";
+    if (anchor) {
+      const delta = anchor.getBoundingClientRect().top - before;
+      if (Math.abs(delta) > 1) window.scrollBy({ top: delta, left: 0, behavior: "instant" });
+    }
     if (persist) {
-      try { localStorage.setItem("k10-lang", lang); } catch (e) {}
+      try { localStorage.setItem("entwurf-lang", root.lang); } catch (e) {}
     }
   }
 
@@ -58,23 +87,23 @@
     btn.addEventListener("click", () => setLang(btn.dataset.langBtn));
   });
 
-  try {
-    const saved = localStorage.getItem("k10-lang");
-    if (saved === "de" || saved === "en") setLang(saved, false);
-  } catch (e) {}
-
-  /* ---------- Header state ---------- */
-  function onScrollHeader() {
-    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
-  }
-  onScrollHeader();
-  window.addEventListener("scroll", onScrollHeader, { passive: true });
+  let savedLang = null;
+  try { savedLang = localStorage.getItem("entwurf-lang"); } catch (e) {}
+  setLang(savedLang === "en" || savedLang === "de" ? savedLang : "de", false);
 
   /* ---------- Mobile menu ---------- */
   let menuWasOpen = false;
+  let menuFocusTimer = 0;
 
   function inertTargets() {
-    return [document.querySelector("#main"), document.querySelector(".site-footer"), variantSwitch].filter(Boolean);
+    return [
+      document.querySelector("#main"),
+      document.querySelector(".site-footer"),
+      variantSwitch,
+      document.querySelector(".site-header .wordmark"),
+      document.querySelector(".skip-link"),
+      document.querySelector(".session-lock"),
+    ].filter(Boolean);
   }
 
   function setInert(on) {
@@ -86,13 +115,12 @@
 
   function menuItems() {
     if (!menu || !menuBtn) return [];
-    return [menuBtn, ...menu.querySelectorAll("a, button")].filter(
-      (el) => el.getClientRects().length > 0
-    );
+    return [menuBtn, ...menu.querySelectorAll("a, button")].filter((el) => el.getClientRects().length > 0);
   }
 
   function setMenu(open, restoreFocus = true) {
     if (!menuBtn || !menu) return;
+    window.clearTimeout(menuFocusTimer);
     menuBtn.setAttribute("aria-expanded", String(open));
     menu.classList.toggle("is-open", open);
     document.body.classList.toggle("no-scroll", open);
@@ -100,7 +128,8 @@
     setInert(open);
     if (open) {
       menuWasOpen = true;
-      window.setTimeout(() => {
+      menuFocusTimer = window.setTimeout(() => {
+        if (!menu.classList.contains("is-open")) return;
         const first = menu.querySelector("a, button");
         if (first) first.focus({ preventScroll: true });
       }, 90);
@@ -123,7 +152,9 @@
       if (hash.startsWith("#")) {
         window.setTimeout(() => {
           const target = document.getElementById(hash.slice(1));
-          if (target) {
+          if (!target) return;
+          if (target.tagName === "DETAILS") openDetailById(hash.slice(1), true);
+          else {
             target.setAttribute("tabindex", "-1");
             target.focus({ preventScroll: true });
           }
@@ -155,7 +186,11 @@
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 900 && menu?.classList.contains("is-open")) setMenu(false, false);
+    if (window.innerWidth > 900 && menu?.classList.contains("is-open")) {
+      const hadFocus = menu.contains(document.activeElement);
+      setMenu(false, false);
+      if (hadFocus) menuBtn?.focus({ preventScroll: true });
+    }
   });
 
   /* ---------- Reveal on scroll ---------- */
@@ -181,12 +216,6 @@
   }
 
   /* ---------- Variant switch ---------- */
-  const variantNames = {
-    a: ["Referenz", "Reference"],
-    b: ["Klarheit", "Clarity"],
-    c: ["Signatur", "Signature"],
-  };
-
   function applyVariant(value, persist = true) {
     const variant = ["a", "b", "c"].includes(value) ? value : "a";
     root.dataset.variant = variant;
@@ -198,10 +227,7 @@
     if (variantStatus) {
       const idx = isEn() ? 1 : 0;
       variantStatus.textContent =
-        (isEn() ? "Variant " : "Variante ") +
-        variant.toUpperCase() +
-        " – " +
-        variantNames[variant][idx];
+        (isEn() ? "Variant " : "Variante ") + variant.toUpperCase() + " – " + variantNames[variant][idx];
     }
     if (persist) {
       try { localStorage.setItem("entwurf-variante", variant); } catch (e) {}
@@ -217,51 +243,101 @@
     document.body.classList.add("has-variant-switch");
   }
 
-  /* Tuck the floating switcher while reading downwards */
+  /* Tuck floating controls while reading downwards */
   let lastY = window.scrollY;
-  function updateTuck() {
-    if (!variantSwitch) return;
+  let tuckPausedUntil = 0;
+
+  function updateTuck(force) {
+    if (!variantSwitch && !document.querySelector(".session-lock")) return;
     const y = window.scrollY;
-    const nearBottom = y + window.innerHeight >= root.scrollHeight - 160;
-    if (y < 140) {
-      variantSwitch.classList.remove("is-tucked");
-      variantSwitch.inert = false;
-    } else if (y > lastY + 4 && !nearBottom) {
-      variantSwitch.classList.add("is-tucked");
-      variantSwitch.inert = true;
-    } else if (y < lastY - 4 || nearBottom) {
-      variantSwitch.classList.remove("is-tucked");
-      variantSwitch.inert = false;
+    const vh = window.innerHeight;
+    const nearBottom = y + vh >= root.scrollHeight - 160;
+    const active = document.activeElement;
+    const focused = !!active && !!variantSwitch && variantSwitch.contains(active) && !!active.matches && active.matches(":focus-visible");
+    const compact = compactQuery.matches;
+    let show;
+    if (focused) show = true;
+    else if (nearBottom) show = true;
+    else if (performance.now() < tuckPausedUntil && !force) show = !variantSwitch?.classList.contains("is-tucked");
+    else if (y < 140) show = !compact;
+    else if (y < lastY - 4) show = true;
+    else if (y > lastY + 4) show = false;
+    else show = !variantSwitch?.classList.contains("is-tucked");
+    if (variantSwitch) {
+      variantSwitch.classList.toggle("is-tucked", !show);
+      variantSwitch.inert = !show;
+    }
+    const lock = document.querySelector(".session-lock");
+    if (lock) {
+      lock.classList.toggle("is-tucked", !show);
+      lock.inert = !show;
     }
     lastY = y;
   }
-  window.addEventListener("scroll", updateTuck, { passive: true });
+
+  function pauseTuck(ms) {
+    tuckPausedUntil = performance.now() + ms;
+    window.setTimeout(() => { lastY = window.scrollY; updateTuck(true); }, ms + 30);
+  }
+
+  variantSwitch?.addEventListener("focusin", () => {
+    variantSwitch.classList.remove("is-tucked");
+    variantSwitch.inert = false;
+  });
+  window.addEventListener("scroll", () => {
+    window.requestAnimationFrame(() => updateTuck(false));
+  }, { passive: true });
+  window.addEventListener("resize", () => { lastY = window.scrollY; updateTuck(true); });
+  window.addEventListener("entwurf:revealed", () => { lastY = window.scrollY; updateTuck(true); });
+
+  updateTuck(true);
+
+  /* ---------- Header state ---------- */
+  function onScrollHeader() {
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+  }
+  onScrollHeader();
+  window.addEventListener("scroll", onScrollHeader, { passive: true });
 
   /* ---------- Open target accordion from hash or card link ---------- */
+  const detailEls = document.querySelectorAll(".detail details");
+  detailEls.forEach((d) => {
+    d.addEventListener("toggle", () => {
+      if (!d.open || window.innerWidth > 900) return;
+      detailEls.forEach((other) => {
+        if (other !== d && other.open) other.open = false;
+      });
+    });
+  });
+
   function openDetailById(id, moveFocus) {
     if (!id) return;
     let target = null;
     try { target = document.getElementById(id); } catch (e) { return; }
     if (!target || target.tagName !== "DETAILS") return;
     target.open = true;
+    if (window.innerWidth <= 900) {
+      detailEls.forEach((other) => {
+        if (other !== target && other.open) other.open = false;
+      });
+    }
     if (moveFocus) {
       const summary = target.querySelector("summary");
-      if (summary) {
-        summary.setAttribute("tabindex", "-1");
-        window.setTimeout(() => summary.focus({ preventScroll: true }), 40);
-      }
+      if (summary) window.setTimeout(() => summary.focus({ preventScroll: true }), 40);
     }
   }
 
   document.addEventListener("click", (event) => {
     const link = event.target.closest ? event.target.closest('a[href^="#"]') : null;
     if (!link) return;
+    pauseTuck(950);
     const id = (link.getAttribute("href") || "").slice(1);
     if (id) openDetailById(id, true);
   });
 
   function openHashDetail() {
     if (!location.hash || location.hash === "#") return;
+    pauseTuck(950);
     openDetailById(location.hash.slice(1), false);
   }
   window.addEventListener("hashchange", openHashDetail);

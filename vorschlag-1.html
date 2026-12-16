@@ -2,31 +2,33 @@
 <html lang="de" data-page="vorschlag-1">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Geschützter Entwurf</title>
 <meta name="description" content="">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="author" content="BitAutor">
 <link rel="icon" type="image/png" href="assets/img/bitautor-logo.png">
+<link rel="preload" as="script" href="assets/js/template.js?v=9">
 <script>(function(){try{var q=new URLSearchParams(location.search).get("v");if(q&&!/^[abc]$/.test(q))q=null;if(q){try{localStorage.setItem("entwurf-variante",q);}catch(e){}}var v=q||localStorage.getItem("entwurf-variante")||"a";if(!/^[abc]$/.test(v))v="a";document.documentElement.dataset.variant=v;}catch(e){document.documentElement.dataset.variant="a";}})();</script>
-<link rel="stylesheet" href="assets/css/template.css?v=8">
-<link rel="stylesheet" href="assets/css/variants.css?v=8">
-<link rel="stylesheet" href="assets/css/gate.css?v=8">
+<link rel="stylesheet" href="assets/css/template.css?v=9">
+<link rel="stylesheet" href="assets/css/variants.css?v=9">
+<link rel="stylesheet" href="assets/css/gate.css?v=9">
 </head>
 <body class="gate-page">
 
-<div class="gate" id="gate">
+<div class="gate" id="gate" role="main" aria-labelledby="gate-title">
   <div class="gate__inner">
     <div class="gate__lang" role="group" aria-label="Sprache / Language">
-      <button type="button" data-gate-lang="de" aria-pressed="true" lang="de">DE</button><span aria-hidden="true">/</span>
-      <button type="button" data-gate-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-gate-lang="de" aria-pressed="true" aria-label="Deutsch" lang="de">DE</button><span aria-hidden="true">/</span>
+      <button type="button" data-gate-lang="en" aria-pressed="false" aria-label="English" lang="en">EN</button>
     </div>
     <span class="gate__eyebrow"><span class="de">Vertraulicher Entwurf</span><span class="en">Confidential draft</span></span>
-    <h1 class="gate__title"><span class="de">Geschützter<br><em>Entwurf.</em></span><span class="en">Protected<br><em>draft.</em></span></h1>
+    <h1 class="gate__title" id="gate-title"><span class="de">Geschützter<br><em>Entwurf.</em></span><span class="en">Protected<br><em>draft.</em></span></h1>
     <p class="gate__lead de">Bitte geben Sie das Passwort ein, das Sie von uns erhalten haben. Der Entwurf ist während der Abstimmung ausschließlich für Sie und Ihr Team zugänglich.</p>
     <p class="gate__lead en">Please enter the password you received from us. During the review, the draft is accessible exclusively to you and your team.</p>
 
-    <form class="gate__form" id="gate-form" novalidate>
+    <form class="gate__form" id="gate-form" novalidate aria-labelledby="gate-title">
+      <span class="gate__status" id="gate-status" role="status" aria-live="polite"></span>
       <label for="gate-password"><span class="de">Passwort</span><span class="en">Password</span></label>
       <div class="gate__row">
         <input id="gate-password" name="password" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" placeholder="Passwort eingeben" aria-describedby="gate-error" required>
@@ -64,6 +66,6 @@
   </div>
 </noscript>
 
-<script src="assets/js/gate.js?v=8"></script>
+<script src="assets/js/gate.js?v=9"></script>
 </body>
 </html>

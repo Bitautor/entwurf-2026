@@ -862,14 +862,14 @@ a.card:hover { background: color-mix(in srgb, var(--accent) 6%, var(--paper)); }
   .hero-words { margin-top: 28px; }
   .hero-list { margin-top: 28px; }
 
-  .section-head { grid-template-columns: 1fr; }
+  .section-head { grid-template-columns: minmax(0, 1fr); }
   .section-head .section-label,
   .section-head h2,
   .section-head p { grid-column: 1; grid-row: auto; }
   .section-head h2 { margin-top: 14px; max-width: none; }
   .section-head p { margin-top: 18px; }
 
-  .cards { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
   .card { min-height: 0; padding: 24px 22px 28px; }
   .card h3 { margin-top: 32px; min-height: 0; font-size: clamp(1.7rem, 4.6vw, 2.1rem); }
 
@@ -882,7 +882,7 @@ a.card:hover { background: color-mix(in srgb, var(--accent) 6%, var(--paper)); }
   .strip-cell + .strip-cell { border-top: 1px solid var(--border); }
   .strip-cell--wide { grid-column: auto; }
 
-  .contact-grid { grid-template-columns: 1fr; align-items: start; gap: 26px; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 26px; }
 }
 
 @media (max-width: 700px) {
@@ -998,7 +998,7 @@ a.card:hover { background: color-mix(in srgb, var(--accent) 6%, var(--paper)); }
 
 @media (max-width: 800px) {
   .overview main { padding-block: 96px 56px; }
-  .proposals { grid-template-columns: 1fr; }
+  .proposals { grid-template-columns: minmax(0, 1fr); }
   .proposal { min-height: 260px; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
   .proposal:last-child { border-bottom: 0; }
   .proposal h2 { padding-top: 40px; }
@@ -1087,8 +1087,8 @@ a.card:hover { background: color-mix(in srgb, var(--accent) 6%, var(--paper)); }
 }
 .overview-more a:hover { color: #d8a63a; }
 
-@media (max-width: 900px) {
-  .variant-grid { grid-template-columns: 1fr; max-width: 560px; }
+@media (max-width: 760px) {
+  .variant-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
 }
 
 @media (max-width: 400px) {
@@ -1388,3 +1388,267 @@ html[data-variant="c"] .contact-side { border-top-color: var(--border); }
 .dev-credit__name span { color: var(--accent-light, #f0c76a); }
 .dev-credit:hover .dev-credit__label { color: currentColor; }
 .dev-credit:hover .dev-credit__name span { text-decoration: underline; text-underline-offset: 3px; }
+/* =========================================================
+   Mobile Politur v4 (16. Dezember 2026)
+   ========================================================= */
+
+/* --- Grundlagen / Robustheit --- */
+body { overflow-x: clip; }
+.header-inner { flex-wrap: wrap; row-gap: 8px; }
+.wordmark { flex: 0 1 auto; min-width: 0; }
+.hero-copy, .hero-grid > * { min-width: 0; }
+.mail, .card p, .detail__body li, .footer-links a { overflow-wrap: anywhere; }
+
+
+
+/* --- Footer-Credit & Links --- */
+.dev-credit__label { color: inherit; }
+.footer-bottom a.dev-credit { display: inline-flex; padding: 4px 0; color: var(--nav); }
+.footer-bottom a.dev-credit .dev-credit__label { color: inherit; }
+.footer-bottom .dev-credit { min-height: 44px; }
+.row:hover span:first-child { color: inherit; }
+
+/* --- Karten --- */
+.card__num { color: var(--accent-deep); font-size: 10px; font-weight: 600; }
+.card__more { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; }
+
+/* --- Kontakt --- */
+.contact-side p.contact-phone { margin: 14px 0 0; font-size: 0.86rem; color: var(--muted); }
+html[data-variant="c"] .contact-side p.contact-phone { color: var(--muted-dark); }
+html[data-variant="c"] .contact-side .contact-fax { color: var(--muted-dark); }
+
+/* --- Übersicht / Varianten --- */
+.overview { min-height: 100vh; min-height: 100svh; }
+.back-inline { display: none; }
+@media (max-width: 760px) {
+  .variant-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
+}
+@media (max-width: 360px) {
+  .proposal { padding: 24px; }
+  .variant-card__body { padding: 20px; }
+}
+
+/* --- Safe Areas --- */
+.site-header .header-inner { padding-top: env(safe-area-inset-top, 0px); }
+@media (max-width: 900px) {
+  .site-header .header-inner { min-height: calc(72px + env(safe-area-inset-top, 0px)); }
+  .overview main { padding-top: calc(80px + env(safe-area-inset-top, 0px)); }
+}
+@media (max-width: 800px) {
+  .overview main { padding-top: calc(96px + env(safe-area-inset-top, 0px)); }
+}
+
+/* --- About / Kontakt Raster --- */
+@media (max-width: 900px) {
+  .theme-a .about-grid { grid-template-columns: minmax(0, 1fr); }
+  .about-copy p { max-width: 62ch; }
+}
+
+/* --- Tablet 561-900 --- */
+@media (min-width: 561px) and (max-width: 900px) {
+  .hero { padding: 96px 0 40px; }
+  .hero-grid { gap: 0; }
+  .hero-aside { display: none; }
+  .hero-label { margin-bottom: 22px; }
+  .hero h1 { margin-bottom: 18px; }
+  .hero .text-link { margin-top: 8px; }
+}
+@media (min-width: 741px) and (max-width: 900px) {
+  .signal-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding-block: 0; }
+  .theme-a .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .theme-a .card:last-child:nth-child(odd) { grid-column: auto; }
+  .theme-a .card { padding: 24px 18px 26px; }
+  .theme-a .card h3 { font-size: 1.7rem; }
+  .theme-a .card__tags { font-size: 0.82rem; }
+}
+@media (min-width: 561px) and (max-width: 900px) and (max-height: 480px) {
+  .hero { padding: 78px 0 24px; }
+  .hero-label { margin-bottom: 16px; }
+  .hero h1 { margin-bottom: 10px; }
+  .hero .text-link { margin-top: 4px; }
+  .signal-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding-block: 0; }
+}
+
+/* --- Telefon --- */
+@media (max-width: 560px) {
+  .mail { font-size: clamp(1.35rem, 5.8vw, 1.65rem); padding: 12px 0 14px; }
+  .mail span:last-child { font-size: 16px; line-height: 1; }
+  .contact-side p.contact-phone { font-size: 0.9rem; gap: 2px 16px; }
+  .contact-side p.contact-phone a { color: var(--ink); }
+  html[data-variant="c"] .contact-side p.contact-phone a { color: var(--cream); }
+  .contact-fax { opacity: 1; }
+}
+
+/* --- Typografie mobil --- */
+@media (max-width: 560px) {
+  .theme-b h1 { font-size: clamp(2.5rem, 11.6vw, 3.1rem); line-height: 0.94; }
+  .section-head h2, .about h2, .contact h2 { font-size: clamp(2.2rem, 9.5vw, 2.6rem); line-height: 1.02; }
+  .contact h2 { line-height: 1; }
+  .overview h1 { font-size: clamp(2.2rem, 11vw, 3.4rem); }
+  .theme-b .hero-label { letter-spacing: 0.1em; }
+
+  /* Detail-Zeilen kompakter */
+  .detail summary { padding: 16px 0; }
+  .detail__tag { letter-spacing: 0.12em; }
+
+  /* Footer mobil als Raster */
+  .footer-links { gap: 0 10px; }
+  .footer-links a { font-size: 10px; letter-spacing: 0.04em; }
+  .footer-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+    row-gap: 6px;
+    margin-top: 28px;
+    padding-top: 16px;
+  }
+  .footer-bottom .dev-credit { grid-column: 1 / -1; }
+  .footer-bottom > span { grid-column: 1; margin: 0; }
+  .footer-bottom > a:not(.dev-credit) { grid-column: 2; grid-row: 2 / span 3; align-self: center; justify-self: end; }
+  body.has-variant-switch .site-footer { padding-bottom: 62px; }
+  body.has-session-lock .site-footer { padding-bottom: max(72px, calc(env(safe-area-inset-bottom) + 64px)); }
+  .footer-bottom a.dev-credit { padding: 4px 0; }
+
+  /* Schalter mobiler */
+  .variant-switch__label { display: inline; font-size: 8px; }
+  .variant-switch { padding: 3px 4px; }
+  .variant-switch button { width: 40px; height: 40px; }
+}
+
+/* --- Kurze Phones --- */
+@media (max-width: 560px) and (max-height: 760px) {
+  .hero { padding-top: 92px; padding-bottom: 32px; }
+  .hero-grid { gap: 0; }
+  .hero-aside { display: none; }
+  .hero-label { margin-bottom: 18px; }
+  .theme-a .hero h1 { font-size: clamp(2rem, 9.6vw, 3.05rem); line-height: 0.98; margin-bottom: 10px; }
+  .theme-a .hero h1 > .de,
+  .theme-a .hero h1 > .en { gap: 4px; }
+  .hero .text-link { margin-top: 0; }
+  .signal-inner { min-height: 0; gap: 5px; padding-block: 12px; line-height: 1.4; letter-spacing: 0.15em; }
+}
+
+/* --- Sehr schmale Displays --- */
+@media (max-width: 339px) {
+  .strip { grid-template-columns: 1fr; }
+  .strip-cell { border-right: 0; border-bottom: 1px solid var(--border); }
+  .strip-cell:nth-last-child(-n + 2) { border-bottom: 1px solid var(--border); }
+  .strip-cell:last-child { border-bottom: 0; }
+  .overview h1 { font-size: 2.2rem; }
+  .contact h2 { font-size: 2.45rem; }
+  .section-head h2 { font-size: 2.1875rem; }
+  .hero-label { letter-spacing: 0.14em; }
+  .footer-links { gap: 0 8px; }
+  .footer-links a { font-size: 10px; letter-spacing: 0.04em; }
+}
+@media (min-width: 340px) and (max-width: 374px) {
+  .strip-cell { padding: 12px; font-size: 8.4px; letter-spacing: 0.06em; }
+  .strip-cell strong { font-size: 0.92rem; line-height: 1.3; }
+  .overview .wordmark__sub { display: none; }
+}
+@media (min-width: 561px) and (max-width: 620px) {
+  .strip-cell strong { font-size: 0.95rem; }
+}
+
+/* --- Varianten-Kopf mobil --- */
+@media (max-width: 560px) {
+  .overview .header-actions .btn-dark { display: none; }
+  .header-actions { gap: 8px; }
+  .back-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-bottom: 8px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--cream);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+}
+
+/* --- Landscape Übersicht / Varianten --- */
+@media (orientation: landscape) and (max-height: 520px) {
+  .overview main { padding-top: 84px; padding-bottom: 40px; }
+  .proposals, .variant-grid { margin-top: 20px; }
+}
+
+/* --- Grobkörnige Zeiger: 44 px + Unterstreichungen am Text --- */
+@media (pointer: coarse) {
+  .lang button { min-width: 44px; min-height: 44px; }
+  .overview a.wordmark { min-height: 44px; }
+  .text-link, .btn-dark, .overview-more a, .variant-card__links a {
+    border-bottom: 0;
+    background: linear-gradient(var(--ul, var(--accent)), var(--ul, var(--accent))) 0 calc(50% + 13px) / 100% 1px no-repeat;
+  }
+  .text-link { --ul: var(--accent); }
+  .btn-dark { --ul: rgba(255, 255, 255, 0.32); }
+  .overview-more a { --ul: #d8a63a; }
+  .variant-card__links a { --ul: var(--ca, #d8a63a); }
+  .contact-phone a, .contact-side p.contact-phone a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border-bottom: 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--line-strong);
+  }
+  html[data-variant="c"] .contact-phone a { text-decoration-color: color-mix(in srgb, var(--muted-dark) 65%, transparent); }
+  .variant-switch button { min-width: 40px; min-height: 40px; }
+}
+.mobile-menu:not(.is-open) { pointer-events: none; }
+.header-actions { flex-wrap: wrap; row-gap: 6px; }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy { min-width: 0; }
+}
+/* --- Aktions- und Metadaten-Typografie mobil --- */
+.proposal__meta, .variant-card__label { font-size: 10px; letter-spacing: 0.13em; }
+.proposal__cta, .variant-card__links a { font-size: 11px; letter-spacing: 0.13em; }
+.dev-credit__label { font-size: 10px; letter-spacing: 0.12em; }
+@media (max-width: 560px) {
+  .proposal__meta, .variant-card__label { font-size: 10px; letter-spacing: 0.12em; }
+  .proposal__cta, .variant-card__links a { font-size: 11px; letter-spacing: 0.12em; }
+}
+@media (max-width: 340px) { .hero-label { letter-spacing: 0.13em; } }
+/* --- Fußzeile: Platz für Session-Lock und Variantenschalter auf allen Breiten --- */
+body.has-session-lock .site-footer,
+body.has-variant-switch .site-footer { padding-bottom: max(74px, calc(env(safe-area-inset-bottom, 0px) + 64px)); }
+/* --- Ohne JavaScript: Navigation bleibt erreichbar --- */
+@media (max-width: 900px) {
+  html:not(.has-js) .menu-btn { display: none; }
+  html:not(.has-js) .site-header .nav { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 2px 0 6px; flex-basis: 100%; }
+  html:not(.has-js) .site-header .nav a { padding: 8px 0; }
+}
+/* --- Reflow bei 200 % Textgröße --- */
+.wordmark { max-width: 100%; overflow-wrap: anywhere; }
+.wordmark__text { min-width: 0; }
+h1, h2, h3, .hero-label, .hero-lead, .signal-inner,
+.proposal__meta, .variant-card__label, .dev-credit__label { overflow-wrap: anywhere; }
+.hero-label { text-wrap: balance; }
+/* --- Offizielle Markenlogos --- */
+.wordmark.brand-logo { display: inline-flex; align-items: center; gap: 0; flex: 0 1 auto; min-width: 0; min-height: 44px; }
+.brand-logo__img { display: block; width: auto; height: auto; max-width: 100%; }
+.brand-logo--one .brand-logo__img { height: 38px; }
+.brand-logo--two .brand-logo__img { height: 30px; }
+.brand-logo__img--on-light { display: none; }
+html[data-variant="b"] .brand-logo__img--on-dark { display: none; }
+html[data-variant="b"] .brand-logo__img--on-light { display: block; }
+.site-footer .brand-logo--one .brand-logo__img { height: 34px; }
+.site-footer .brand-logo--two .brand-logo__img { height: 27px; }
+.proposal__brand { display: inline-flex; align-items: center; height: 24px; }
+.proposal__brand img { display: block; width: auto; height: 24px; max-width: 160px; }
+.proposal--two .proposal__brand img { height: 21px; }
+@media (max-width: 560px) {
+  .brand-logo--one .brand-logo__img { height: 34px; }
+  .brand-logo--two .brand-logo__img { height: 27px; }
+  .proposal__brand img { height: 22px; }
+  .proposal--two .proposal__brand img { height: 19px; }
+}

@@ -150,9 +150,6 @@ html[data-variant="b"] .mobile-menu__foot { color: var(--muted); }
    Variante C – Signatur
    ========================================================= */
 html[data-variant="c"] body { background: var(--dark); }
-html[data-variant="c"] .hero {
-  background: linear-gradient(180deg, var(--dark) 0%, var(--band) 100%);
-}
 html[data-variant="c"] .signal { background: var(--band); border-color: var(--border); }
 
 html[data-variant="c"] .paper {
@@ -295,3 +292,32 @@ html[data-variant="b"] .person-mark {
   color: var(--accent-deep);
 }
 html[data-variant="b"] .dev-credit__name span { color: var(--accent-deep); }
+/* =========================================================
+   Mobile Politur v4 – Varianten
+   ========================================================= */
+html[data-variant="b"] .hero {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--paper) 100%);
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 0) 0 0 / 22px 22px,
+    radial-gradient(58% 68% at 84% 16%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--bg) 0%, var(--paper) 100%);
+}
+html[data-variant="b"] .theme-b { --accent-deep: #487010; }
+html[data-variant="b"] .footer-bottom { border-top-color: var(--line); }
+html[data-variant="b"] .footer-bottom a.dev-credit { color: var(--muted); }
+html[data-variant="b"] .dev-credit__label { color: inherit; }
+html[data-variant="c"] .contact-side .contact-fax { color: var(--muted-dark); }
+
+body.has-variant-switch .site-footer { padding-bottom: 74px; }
+
+.variant-switch {
+  right: max(clamp(12px, 2vw, 24px), env(safe-area-inset-right));
+  bottom: max(clamp(12px, 2vw, 24px), env(safe-area-inset-bottom));
+}
+
+@media (max-width: 560px) {
+  .variant-switch__label { display: inline; font-size: 8px; }
+  .variant-switch { right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); padding: 3px 4px; gap: 3px; }
+  .variant-switch button { width: 44px; height: 44px; }
+  body.has-variant-switch .site-footer { padding-bottom: 66px; }
+}
