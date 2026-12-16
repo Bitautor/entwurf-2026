@@ -277,3 +277,20 @@ html[data-variant="b"] { color-scheme: light; }
   .variant-switch { padding: 3px 4px; gap: 2px; }
   .variant-switch button { width: 44px; height: 44px; }
 }
+/* =========================================================
+   Variante B: feines Punktraster im Hero, Personenzeichen
+   ========================================================= */
+html[data-variant="b"] .hero {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--paper) 100%);
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 0) 0 0 / 24px 24px,
+    radial-gradient(58% 68% at 84% 16%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--bg) 0%, var(--paper) 100%);
+}
+html[data-variant="b"] .hero-list li span:first-child { color: var(--accent-deep); }
+html[data-variant="b"] .section-label::before { background: var(--accent-deep); }
+html[data-variant="b"] .person-mark {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--accent-deep);
+}
