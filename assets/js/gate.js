@@ -185,8 +185,9 @@
       lock.type = "button";
       lock.className = "session-lock";
       lock.innerHTML =
-        '<span aria-hidden="true">🔒</span><span class="de">Sperren</span><span class="en">Lock</span>';
+        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
       lock.setAttribute("aria-label", lang === "en" ? "Lock session" : "Sitzung sperren");
+      lock.setAttribute("title", lang === "en" ? "Lock session" : "Sitzung sperren");
       lock.addEventListener("click", () => {
         try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) {}
         location.reload();
@@ -195,7 +196,7 @@
     }
 
     const script = document.createElement("script");
-    script.src = "assets/js/template.js?v=7";
+    script.src = "assets/js/template.js?v=8";
     script.onerror = () => {
       root.classList.remove("js");
       document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));

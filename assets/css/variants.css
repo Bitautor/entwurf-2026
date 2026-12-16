@@ -294,3 +294,4 @@ html[data-variant="b"] .person-mark {
   background: var(--surface);
   color: var(--accent-deep);
 }
+html[data-variant="b"] .dev-credit__name span { color: var(--accent-deep); }

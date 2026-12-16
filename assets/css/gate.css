@@ -203,18 +203,14 @@ body.gate-locked { overflow: hidden; }
   z-index: 60;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 34px;
-  padding: 0 12px;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
+  border-radius: 50%;
   background: rgba(20, 20, 22, 0.82);
   color: #b3b1aa;
-  font-family: var(--sans, "General Sans", sans-serif);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   cursor: pointer;
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -268,3 +264,34 @@ body.gate-locked { overflow: hidden; }
   line-height: 1.5;
   text-align: center;
 }
+/* ---------- Entwickler-Branding im Gate ---------- */
+.gate__dev {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.gate .dev-credit { color: var(--cream, #f4f0e6); }
+.gate .dev-credit__label { color: rgba(244, 240, 230, 0.55); }
+.gate .dev-credit__badge { background: #f4f8fb; }
+.gate__support {
+  color: var(--nav, #9b9a94);
+  font-family: var(--sans, "General Sans", sans-serif);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-align: right;
+  text-transform: uppercase;
+}
+.gate__support a {
+  color: var(--cream, #f4f0e6);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  padding-bottom: 1px;
+}
+.gate__support a:hover { color: var(--accent-light, #f0c76a); border-color: var(--accent-light, #f0c76a); }
+@media (max-width: 560px) { .gate__support { text-align: left; } }
