@@ -17,7 +17,7 @@
   padding: 5px 6px 5px 12px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
-  background: rgba(20, 20, 22, 0.86);
+  background: rgba(28, 29, 31, 0.9);
   color: #b3b1aa;
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -46,8 +46,8 @@
   transition: background 0.2s ease, color 0.2s ease;
 }
 .variant-switch button:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
-.variant-switch button[aria-pressed="true"] { background: #f5f1e8; color: #141416; }
-.variant-switch button:focus-visible { outline: 2px solid #f5f1e8; outline-offset: 2px; }
+.variant-switch button[aria-pressed="true"] { background: #f5f0e7; color: #1c1d1f; }
+.variant-switch button:focus-visible { outline: 2px solid #f5f0e7; outline-offset: 2px; }
 
 /* Platz, damit der Schalter nichts verdeckt */
 body:has(.variant-switch) .site-footer { padding-bottom: 74px; }
