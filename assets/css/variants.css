@@ -5,6 +5,8 @@
    C = Signatur  (durchgehend dunkel, editorial)
    ========================================================= */
 
+html[data-variant="b"] { color-scheme: light; }
+
 /* ---------- Variant switcher ---------- */
 .variant-switch {
   position: fixed;
