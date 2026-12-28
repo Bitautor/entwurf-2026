@@ -4,7 +4,7 @@
   const root = document.documentElement;
   const page = root.dataset.page || "index";
   const STORAGE_KEY = "entwurf-key-v1";
-  const VERSION = "10";
+  const VERSION = "11";
   const scriptEl = document.currentScript;
   const BASE = scriptEl && scriptEl.src ? new URL("../../", scriptEl.src).href : "./";
   const DATA_URL = BASE + "data/p-" + encodeURIComponent(page) + ".json?v=" + VERSION;

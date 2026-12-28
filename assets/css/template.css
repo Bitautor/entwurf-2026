@@ -1698,3 +1698,25 @@ html[data-variant="b"] .person-photo { border-color: var(--line); }
 @media (max-width: 900px) {
   .about-figure { max-width: 520px; margin-top: 22px; }
 }
+
+
+/* --- Mobile Feinschliff 28. Dezember 2026 --- */
+@media (max-width: 560px) {
+  /* ASCANUS Leistungen: Gruppenlabel nur am Gruppenanfang, kompaktere Zeilen */
+  .detail__tag { font-size: 10px; letter-spacing: 0.12em; }
+  .detail details:not([id]) .detail__tag { display: none; }
+  .detail details:not([id]) summary { padding: 14px 0; }
+  .detail details[id] summary { padding-top: 18px; }
+  /* Funktionale Labels etwas groesser */
+  .hero .text-link { font-size: 11px; letter-spacing: 0.14em; }
+  .card__more { font-size: 11px; letter-spacing: 0.12em; }
+  .overview-more a { font-size: 11px; letter-spacing: 0.14em; }
+  /* K10 Metazeilen lesbarer */
+  .row__meta { font-size: 10px; letter-spacing: 0.1em; line-height: 1.5; }
+}
+@media (max-width: 560px) and (min-width: 375px), (max-width: 339px) {
+  .strip-cell { font-size: 10px; letter-spacing: 0.12em; }
+}
+@media (min-width: 360px) and (max-width: 560px) {
+  .footer-links a { font-size: 11px; letter-spacing: 0.03em; }
+}
